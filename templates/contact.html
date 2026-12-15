@@ -1,0 +1,1125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+
+/* CONTACT PAGE */
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    color:#edf0f2;
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* PAGE */
+
+.contact-page{
+    width:min(1180px, calc(100% - 40px));
+    margin:0 auto;
+    padding:70px 0 100px;
+}
+
+
+/* HERO */
+
+.contact-hero{
+    position:relative;
+    overflow:hidden;
+    padding:45px 42px;
+    margin-bottom:22px;
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:24px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(190,25,45,.12),
+            transparent 32%
+        ),
+        linear-gradient(
+            145deg,
+            #111922,
+            #0c1218
+        );
+}
+
+.contact-hero::after{
+    content:"";
+    position:absolute;
+    width:280px;
+    height:280px;
+    right:-120px;
+    bottom:-150px;
+
+    border:1px solid rgba(210,50,70,.12);
+    border-radius:50%;
+}
+
+.contact-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #b30c1b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.contact-hero h1{
+    max-width:720px;
+    margin:0;
+
+    font-size:clamp(30px,4vw,48px);
+    line-height:1.08;
+    letter-spacing:-1.5px;
+}
+
+.contact-hero p{
+    /* max-width:670px; */
+    margin:16px 0 0;
+
+    color:#84909b;
+    font-size:14px;
+    line-height:1.7;
+}
+
+
+/* QUICK CONTACT STRIP */
+
+.contact-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:22px;
+}
+
+.contact-strip-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    min-height:68px;
+    padding:12px 15px;
+
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:14px;
+
+    background:#111820;
+
+    transition:.2s ease;
+}
+
+.contact-strip-item:hover{
+    border-color:rgba(211,55,75,.3);
+    background:#141c24;
+    transform:translateY(-2px);
+}
+
+.strip-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    color: #b30c1b;
+    background: rgb(179 12 27 / 10%);
+    border: 1px solid rgb(255 0 23 / 10%);
+}
+
+.strip-text small {
+    display: block;
+    margin-bottom: 3px;
+    color: #a6a6a6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.strip-text span {
+    color: #c8cdd1;
+    font-size: 14px;
+}
+
+
+/* MAIN GRID */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);
+    gap:22px;
+    align-items:start;
+}
+
+
+/* FORM CARD */
+
+.contact-form-card{
+    padding:27px;
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #121a22,
+            #0d141b
+        );
+}
+
+.card-heading{
+    margin-bottom:22px;
+}
+
+.card-heading span{
+    color: #b30c1b;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.6px;
+}
+
+.card-heading h2{
+    margin:6px 0 5px;
+
+    font-size:21px;
+    letter-spacing:-.3px;
+}
+
+.card-heading p{
+    margin:0;
+
+    color:#74808b;
+    font-size:11px;
+    line-height:1.6;
+}
+
+
+/* FORM  */
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+
+    color:#aeb6bd;
+    font-size:10px;
+    font-weight:700;
+}
+
+.form-group label span{
+    color:#65717c;
+    font-weight:400;
+}
+
+.form-control{
+    width:100%;
+    padding:11px 12px;
+
+    outline:none;
+
+    color:#e7eaed;
+    font:inherit;
+    font-size:11px;
+
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:9px;
+
+    background:#0a1016;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.form-control::placeholder{
+    color:#4f5b66;
+}
+
+.form-control:focus{
+    border-color:rgba(215,58,78,.65);
+
+    box-shadow:
+        0 0 0 3px rgba(213,58,74,.08);
+
+    background:#0c131a;
+}
+
+textarea.form-control{
+    min-height:130px;
+    resize:vertical;
+}
+
+
+/* ENQUIRY TYPES */
+
+.enquiry-options{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+}
+
+.enquiry-option{
+    position:relative;
+}
+
+.enquiry-option input{
+    position:absolute;
+    opacity:0;
+    pointer-events:none;
+}
+
+.enquiry-option label{
+    display:block;
+    padding:10px 11px;
+
+    color:#89949e;
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:9px;
+
+    background:rgba(255,255,255,.02);
+
+    cursor:pointer;
+
+    transition:.2s ease;
+}
+
+.enquiry-option label strong{
+    display:block;
+    margin-bottom:3px;
+
+    color:#cbd0d4;
+    font-size:10px;
+}
+
+.enquiry-option label span{
+    color:#596570;
+    font-size:8px;
+}
+
+.enquiry-option input:checked + label{
+    color:#e9ecef;
+
+    border-color:rgba(213,58,74,.55);
+
+    background:rgba(184,14,32,.08);
+
+    box-shadow:
+        inset 3px 0 #c92135;
+}
+
+.enquiry-option input:checked + label strong{
+    color:#ef626f;
+}
+
+
+/* SUBMIT */
+
+.form-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+
+    margin-top:4px;
+}
+
+.form-note{
+    color:#596570;
+    font-size:9px;
+    line-height:1.5;
+}
+
+.submit-btn{
+    border:0;
+    padding:11px 18px;
+
+    border-radius:9px;
+
+    color:#fff;
+    background:#b80e20;
+
+    font:inherit;
+    font-size:10px;
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:.2s ease;
+}
+
+.submit-btn:hover{
+    background:#cf1d34;
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(184,14,32,.22);
+}
+
+
+/* RIGHT SIDE */
+
+.contact-side{
+    display:grid;
+    gap:12px;
+}
+
+.side-card{
+    padding:20px;
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:17px;
+
+    background:#111820;
+}
+
+.side-label{
+    color: #b30c1b;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.side-card h3{
+    margin:7px 0 7px;
+
+    color:#e1e4e7;
+    font-size:15px;
+}
+
+.side-card p{
+    margin:0;
+
+    color:#707c87;
+    font-size:10px;
+    line-height:1.65;
+}
+
+
+/* RESEARCH TOPICS */
+
+.topic-list{
+    display:grid;
+    gap:7px;
+    margin-top:14px;
+}
+
+.topic{
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    padding:8px 9px;
+
+    border-radius:8px;
+
+    background:rgba(255,255,255,.025);
+
+    color:#9da6ad;
+    font-size:9px;
+}
+
+.topic::before{
+    content:"";
+    width:5px;
+    height:5px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+    background: #b30c1b;
+
+    box-shadow:0 0 8px rgba(212,58,76,.5);
+}
+
+
+/* RESPONSE CARD */
+
+.response-card{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+
+    padding:17px;
+
+    border:1px solid rgba(213,58,74,.12);
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(184,14,32,.07),
+            rgba(255,255,255,.015)
+        );
+}
+
+.response-icon{
+    width:32px;
+    height:32px;
+
+    display:grid;
+    place-items:center;
+
+    flex-shrink:0;
+
+    border-radius:8px;
+
+    color:#dc4355;
+    background:rgba(184,14,32,.11);
+}
+
+.response-card strong{
+    display:block;
+    margin-bottom:4px;
+
+    color:#dfe3e6;
+    font-size:10px;
+}
+
+.response-card span{
+    color:#68747f;
+    font-size:9px;
+    line-height:1.5;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-side{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .response-card{
+        grid-column:1/-1;
+    }
+}
+
+
+@media(max-width:650px){
+
+    .contact-page{
+        width:calc(100% - 26px);
+        padding:35px 0 60px;
+    }
+
+    .contact-hero{
+        padding:30px 22px;
+        border-radius:18px;
+    }
+
+    .contact-strip{
+        grid-template-columns:1fr;
+    }
+
+    .contact-form-card{
+        padding:20px 16px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .enquiry-options{
+        grid-template-columns:1fr;
+    }
+
+    .contact-side{
+        grid-template-columns:1fr;
+    }
+
+    .form-bottom{
+        align-items:stretch;
+        flex-direction:column;
+    }
+
+    .submit-btn{
+        width:100%;
+    }
+}
+
+
+@media(max-width:350px){
+
+    .contact-page{
+        width:calc(100% - 18px);
+    }
+
+    .contact-hero{
+        padding:25px 16px;
+    }
+
+    .contact-hero h1{
+        font-size:28px;
+    }
+
+    .contact-form-card{
+        padding:17px 13px;
+    }
+}
+
+
+/* ARGE SCREENS */
+
+@media(min-width:1600px){
+
+    .contact-page{
+        max-width:1280px;
+    }
+
+    .contact-hero{
+        padding:55px;
+    }
+}
+
+/* DEVELOPER / PROJECT TEAM */
+
+.developer-section{
+    margin-top:22px;
+    padding:25px;
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:20px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(184,14,32,.08),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #121a22,
+            #0d141b
+        );
+}
+
+.developer-heading{
+    margin-bottom:18px;
+}
+
+.developer-heading span{
+    display:block;
+    margin-bottom:6px;
+
+    color: #b30c1b;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.6px;
+}
+
+.developer-heading h2{
+    margin:0 0 5px;
+
+    color:#e5e8ea;
+    font-size:19px;
+    letter-spacing:-.3px;
+}
+
+.developer-heading p {
+    /* max-width: 650px; */
+    margin: 0;
+    color: #a4b5c5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Developer cards */
+
+.developer-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.developer-card{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    padding:17px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:15px;
+
+    background:rgba(255,255,255,.025);
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease;
+}
+
+.developer-card::before{
+    content:"";
+
+    position:absolute;
+    width:110px;
+    height:110px;
+
+    right:-55px;
+    top:-55px;
+
+    border-radius:50%;
+
+    background:rgba(184,14,32,.10);
+    filter:blur(20px);
+
+    transition:.3s ease;
+}
+
+.developer-card:hover{
+    transform:translateY(-3px);
+
+    border-color:rgba(213,58,74,.35);
+
+    background:rgba(184,14,32,.035);
+}
+
+.developer-card:hover::before{
+    transform:scale(1.3);
+    opacity:1;
+}
+
+
+/* Avatar */
+
+.developer-avatar {
+    position: relative;
+    z-index: 1;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    color: #b30c1b;
+    background: linear-gradient(145deg, rgba(184, 14, 32, .20), rgba(184, 14, 32, .06));
+    border: 1px solid rgba(213, 58, 74, .22);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Developer information */
+
+.developer-info{
+    position:relative;
+    z-index:1;
+
+    min-width:0;
+}
+
+.developer-role {
+    display: block;
+    margin-bottom: 4px;
+    color: #ff0017bf;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.developer-info h3{
+    margin:0 0 4px;
+
+    color:#e1e4e7;
+    font-size:14px;
+}
+
+.developer-info p{
+    margin: 0;
+    color: #a4b5c5;
+    font-size: 12px;
+    line-height:1.5;
+}
+
+
+/* Developer links */
+
+.developer-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+
+    margin-top:9px;
+}
+
+.developer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 6px;
+    color: #b7bec3;
+    background: rgba(255, 255, 255, .025);
+    font-size: 10px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.developer-link:hover{
+    color:#e04a5b;
+
+    border-color:rgba(213,58,74,.3);
+
+    background:rgba(184,14,32,.08);
+}
+
+
+/* Team footer */
+
+.developer-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 255, 255, .06);
+    color: #798692;
+    font-size: 11px;
+}
+
+.developer-footer::before{
+    content:"";
+    width:6px;
+    height:6px;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+
+    background: #b30c1b;
+
+    box-shadow:
+        0 0 9px rgba(212,58,76,.45);
+}
+
+
+/* DEVELOPER RESPONSIVE */
+
+@media(max-width:650px){
+
+    .developer-section{
+        padding:20px 16px;
+    }
+
+    .developer-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:350px){
+
+    .developer-card{
+        align-items:flex-start;
+        padding:14px;
+    }
+
+    .developer-avatar{
+        width:44px;
+        height:44px;
+        font-size:15px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main class="contact-page">
+
+    <section class="contact-hero">
+
+        <span class="contact-label">
+            GET IN TOUCH
+        </span>
+
+        <h1>
+            Contact us.
+        </h1>
+
+        <p>
+            Have a question about the platform, found an issue
+            in the molecular data, or interested in research
+            collaboration? Send us a message and tell us how
+            we can help.
+        </p>
+
+    </section>
+
+
+    <section class="contact-strip">
+
+        <div class="contact-strip-item">
+
+            <div class="strip-icon">⌬</div>
+
+            <div class="strip-text">
+
+                <small>Research</small>
+
+                <span>
+                    Collaboration & enquiries
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-strip-item">
+
+            <div class="strip-icon">◈</div>
+
+            <div class="strip-text">
+
+                <small>Technical</small>
+
+                <span>
+                    Platform support
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="contact-strip-item">
+
+            <div class="strip-icon">✓</div>
+
+            <div class="strip-text">
+
+                <small>Data</small>
+
+                <span>
+                    Report molecular data issues
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="contact-strip-item">
+
+            <div class="strip-icon">✓</div>
+
+            <div class="strip-text">
+
+                <small>Other</small>
+
+                <span>
+                    Any other query
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- DEVELOPMENT TEAM -->
+
+<section class="developer-section">
+
+    <div class="developer-heading">
+
+        <span>PROJECT TEAM</span>
+        <br>
+        <h2>
+            Meet the ChemSmileAI Team
+        </h2>
+
+        <p>
+            
+        </p>
+
+    </div>
+
+
+    <div class="developer-grid">
+
+
+        <!-- DEVELOPER 1  -->
+
+        <article class="developer-card">
+
+            <div class="developer-avatar">
+                SR
+            </div>
+
+            <div class="developer-info">
+
+                <span class="developer-role">
+                    Web-app Developer
+                </span>
+
+                <h3>
+                    Saksham Raj
+                </h3>
+
+                <p>
+                    Student, <br>
+                    Department of Computer Science, <br>
+                    Atma Ram Sanatan Dharma College, <br>
+                    University of Delhi, <br>
+                    New Delhi - 110021, <br>
+                    INDIA
+                </p>
+
+                <div class="developer-links">
+
+                    <a
+                        href="https://github.com/SakshamRaj1/"
+                        class="developer-link"
+                    >
+                        GitHub ↗
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/sakshamraj1/"
+                        class="developer-link"
+                    >
+                        LinkedIn ↗
+                    </a>
+
+                    <a
+                        href="mailto:sakshamaraj1@gmail.com"
+                        class="developer-link"
+                    >
+                        Email ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- DEVELOPER 2 -->
+
+        <article class="developer-card">
+
+            <div class="developer-avatar">
+                Dr
+            </div>
+
+            <div class="developer-info">
+
+                <span class="developer-role">
+                    Assistant Professor & Mentor
+                </span>
+
+                <h3>
+                    Dr. Kushagra Kashyap
+                </h3>
+
+                <p>
+                    Assistant Professor, <br>
+                    Department of Life Sciences, <br>
+                    School of Sciences and Mathematics, <br>
+                    DES Pune University, Pune, <br>
+                    Maharashtra - 411004, <br>
+                    INDIA
+                </p>
+
+                <div class="developer-links">
+
+                    <a
+                        href="https://scholar.google.com/citations?user=OQmn5G0AAAAJ&hl=en"
+                        class="developer-link"
+                    >
+                        Google Scholar ↗
+                    </a>
+
+                    <a
+                        href="https://www.researchgate.net/profile/Dr-Kashyap-6"
+                        class="developer-link"
+                    >
+                        ResearchGate ↗
+                    </a>
+
+                    <a
+                        href="https://www.linkedin.com/in/dr-kushagra-kashyap-b230a3bb/"
+                        class="developer-link"
+                    >
+                        LinkedIn ↗
+                    </a>
+
+                    <a
+                        href="mailto:kushagra.kashyap@despu.edu.in"
+                        class="developer-link"
+                    >
+                        Email ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <div class="developer-footer">
+
+        Streamlined, Web-based Cheminformatics platformaimed at simplifying access to chemical data and analysis for researchers, chemists and enthusiasts.
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+</body>
+
+
+{% endblock %}
