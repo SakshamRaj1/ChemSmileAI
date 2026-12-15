@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-007EC6.svg)](LICENSE)
 [![Maintained](https://img.shields.io/badge/Maintained%3F-yes-007EC6.svg)](#)
-[![Deployment](https://img.shields.io/badge/Deployed%3F-yes-007EC6.svg)](https://doornail-plant-jazz.ngrok-free.dev/)
+[![Deployment](https://img.shields.io/badge/Deployed%3F-yes-007EC6.svg)](https://chemsmileai.app)
 [![APIs](https://img.shields.io/badge/APIs-None%20(100%25%20Offline%2FLocal)-4c1.svg)](#)
 
 [![Python](https://img.shields.io/badge/Python-3.12.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -26,7 +26,7 @@
 
 ChemSmileAI is open-sourced web-based computational cheminformatics platform designed to provide accessible, code-free chemical analysis, molecular property computation, and structural modification workflows. ChemSmileAI is a research project for researchers, chemists and enthusiasts for providing a streamlined, web-based platform aimed at simplifying access to chemical data and analysis. Powered by Python, Flask, and RDKit the platform translates molecular inputs (SMILES, CHEMBL IDs, or interactive chemical sketches) into standard molecular descriptors, fingerprint representations, structural visualizations, and similarity search from 2.9 million CHEMBL database compounds.
 
-🌐 **Live Demo (Full-Stack):** [ChemSmileAI](https://tinyurl.com/chemsmileai)  
+🌐 **Live Demo (Full-Stack):** [ChemSmileAI](https://chemsmileai.app)  
 🌐 **Frontend Demo:** [ChemSmileAI](https://chemsmileai.onrender.com)
 
 
